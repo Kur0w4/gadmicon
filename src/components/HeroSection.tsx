@@ -1,9 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  ArrowRight,
-  ChevronRight,
-  PhoneCall
-} from 'lucide-react';
+import { PhoneCall } from 'lucide-react';
 import { Translations } from '../i18n/translations';
 
 interface HeroSectionProps {
@@ -79,21 +75,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Primary Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <button
+                type="button"
                 id="hero-primary-cta"
                 onClick={onNavigateToContact}
-                className="px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm tracking-wide transition-all shadow-md shadow-red-500/15 hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer"
+                className="px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm tracking-wide transition-colors shadow-md shadow-red-500/15 hover:shadow-lg flex items-center justify-center cursor-pointer"
               >
-                <span>{t.hero.ctaPrimary}</span>
-                <ArrowRight className="w-4 h-4" />
+                {t.hero.ctaPrimary}
               </button>
 
               <button
+                type="button"
                 id="hero-secondary-cta"
                 onClick={onNavigateToProjects}
-                className="px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm border border-slate-300 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-semibold text-sm border border-slate-300 transition-colors flex items-center justify-center cursor-pointer"
               >
-                <span>{t.hero.ctaSecondary}</span>
-                <ChevronRight className="w-4 h-4 text-slate-500" />
+                {t.hero.ctaSecondary}
               </button>
             </div>
 

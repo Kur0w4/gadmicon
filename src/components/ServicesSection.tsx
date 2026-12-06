@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { Translations } from '../i18n/translations';
 import { ServiceDetailModal, ServiceItem } from './ServiceDetailModal';
 
@@ -34,9 +34,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ t, onNavigateT
 
         {/* Section Header */}
         <div className="mb-12">
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-100 mb-3">
-            {t.services.badge}
-          </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
             {t.services.title}
           </h2>
@@ -60,7 +57,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ t, onNavigateT
                   setActiveService(item);
                 }
               }}
-              className="group relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col cursor-pointer text-left focus:outline-hidden focus:ring-2 focus:ring-blue-500/50"
+              className="group relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-xl hover:border-red-300 transition-all duration-300 flex flex-col cursor-pointer text-left focus:outline-hidden focus:ring-2 focus:ring-red-500/50"
             >
               {/* Image */}
               <div className="relative h-52 sm:h-60 overflow-hidden bg-slate-100 shrink-0">
@@ -75,8 +72,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ t, onNavigateT
 
                 {/* Hover Quick Action Pill */}
                 <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-bold text-blue-700 shadow-xs">
-                    <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-bold text-red-700 shadow-xs">
+                    <Sparkles className="w-3.5 h-3.5 text-red-600" />
                     <span>{t.services.viewDetails}</span>
                   </span>
                 </div>
@@ -85,7 +82,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ t, onNavigateT
               {/* Content */}
               <div className="p-6 flex flex-col flex-1 justify-between space-y-4">
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-700 transition-colors leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2 group-hover:text-red-700 transition-colors leading-snug">
                     {item.title}
                   </h3>
                   <p className="text-sm text-slate-500 leading-relaxed line-clamp-3">
@@ -94,9 +91,8 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ t, onNavigateT
                 </div>
 
                 {/* Card Footer Action */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-blue-600 font-semibold text-xs sm:text-sm group-hover:text-blue-700 transition-colors">
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-red-600 font-semibold text-xs sm:text-sm group-hover:text-red-700 transition-colors">
                   <span>{t.services.viewDetails}</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
             </div>

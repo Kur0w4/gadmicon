@@ -16,6 +16,7 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { QuoteSection } from './components/QuoteSection';
 import { LegalModal, CookieBanner, LegalModalType } from './components/LegalModal';
+import { WhatsAppWidget } from './components/WhatsAppWidget';
 
 export default function App() {
   const [legalModalType, setLegalModalType] = useState<LegalModalType>(null);
@@ -26,6 +27,7 @@ export default function App() {
   const [quotePreset, setQuotePreset] = useState<{ serviceId?: string; category?: string } | undefined>();
 
   const t = translations[currentLang] || translations.es;
+  const isQuotePage = activeSection === 'cotizacion';
 
   useEffect(() => {
     const unsubscribe = subscribeToDatabase(() => {
@@ -35,12 +37,27 @@ export default function App() {
   }, []);
 
   const handleNavigate = (sectionId: string) => {
+    const wasQuotePage = activeSection === 'cotizacion';
     setActiveSection(sectionId);
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    } else {
+
+    if (sectionId === 'cotizacion') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const scrollToTarget = () => {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    if (wasQuotePage) {
+      requestAnimationFrame(() => requestAnimationFrame(scrollToTarget));
+    } else {
+      scrollToTarget();
     }
   };
 
@@ -63,32 +80,42 @@ export default function App() {
       />
 
       <main className="flex-grow">
-        <div id="home">
-          <HeroSection
+        {isQuotePage ? (
+          <QuoteSection
             t={t}
-            onNavigateToProjects={() => handleNavigate('proyectos')}
+            currency={currency}
             onNavigateToContact={() => handleNavigate('contacto')}
+            onBack={() => handleNavigate('home')}
+            preset={quotePreset}
           />
-        </div>
+        ) : (
+          <>
+            <div id="home">
+              <HeroSection
+                t={t}
+                onNavigateToProjects={() => handleNavigate('proyectos')}
+                onNavigateToContact={() => handleNavigate('contacto')}
+              />
+            </div>
 
-        <AboutSection t={t} onNavigateToContact={() => handleNavigate('contacto')} />
+            <AboutSection t={t} onNavigateToContact={() => handleNavigate('contacto')} />
 
-        <ServicesSection
-          t={t}
-          onNavigateToContact={() => handleNavigate('contacto')}
-          onNavigateToQuote={(serviceId) => handleNavigateToQuote({ serviceId })}
-        />
+            <ServicesSection
+              t={t}
+              onNavigateToContact={() => handleNavigate('contacto')}
+              onNavigateToQuote={(serviceId) => handleNavigateToQuote({ serviceId })}
+            />
 
-        <ProjectsSection
-          projects={projects}
-          currentLang={currentLang}
-          t={t}
-          onNavigateToQuote={(category) => handleNavigateToQuote({ category })}
-        />
+            <ProjectsSection
+              projects={projects}
+              currentLang={currentLang}
+              t={t}
+              onNavigateToQuote={(category) => handleNavigateToQuote({ category })}
+            />
 
-        <QuoteSection t={t} currency={currency} onNavigateToContact={() => handleNavigate('contacto')} preset={quotePreset} />
-
-        <ContactSection t={t} />
+            <ContactSection t={t} />
+          </>
+        )}
       </main>
 
       <Footer
@@ -105,6 +132,8 @@ export default function App() {
       <CookieBanner
         onOpenPolicy={() => setLegalModalType('cookies')}
       />
+
+      <WhatsAppWidget />
     </div>
   );
 }

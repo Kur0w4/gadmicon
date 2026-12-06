@@ -1,7 +1,8 @@
 import React from 'react';
-import { Building2, MapPin, Mail, Phone, ArrowUp, ShieldCheck, Lock, FileText, Scale, Cookie } from 'lucide-react';
+import { MapPin, Mail, Phone, ShieldCheck, Lock, FileText, Scale, Cookie } from 'lucide-react';
 import { Translations } from '../i18n/translations';
 import { LegalModalType } from './LegalModal';
+import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
   t: Translations;
@@ -21,21 +22,14 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate, onOpenLegal }) =>
           
           {/* Brand Col */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shadow-xs">
-                <Building2 className="w-4 h-4 text-white" />
-              </div>
-              <span className="text-lg font-bold text-slate-900 tracking-wider">
-                GADMICON
-              </span>
-            </div>
+            <BrandLogo size="sm" />
             
             <p className="text-slate-600 max-w-md leading-relaxed text-sm">
               {t.footer.tagline}
             </p>
 
             <div className="flex items-start gap-2 text-slate-500 pt-1 text-xs">
-              <MapPin className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
               <span>Gral. Eusebio Manzueta F23 • Santiago & Santo Domingo, Rep. Dominicana</span>
             </div>
           </div>
@@ -48,32 +42,36 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate, onOpenLegal }) =>
             <ul className="space-y-2 text-xs">
               <li>
                 <button 
+                  type="button"
                   onClick={() => onNavigate('home')} 
-                  className="text-slate-600 hover:text-blue-600 transition-colors cursor-pointer"
+                  className="text-slate-600 hover:text-red-600 transition-colors cursor-pointer"
                 >
                   {t.nav.home}
                 </button>
               </li>
               <li>
                 <button 
+                  type="button"
                   onClick={() => onNavigate('nosotros')} 
-                  className="text-slate-600 hover:text-blue-600 transition-colors cursor-pointer"
+                  className="text-slate-600 hover:text-red-600 transition-colors cursor-pointer"
                 >
                   {t.footer.aboutLink}
                 </button>
               </li>
               <li>
                 <button 
+                  type="button"
                   onClick={() => onNavigate('servicios')} 
-                  className="text-slate-600 hover:text-blue-600 transition-colors cursor-pointer"
+                  className="text-slate-600 hover:text-red-600 transition-colors cursor-pointer"
                 >
                   {t.nav.services}
                 </button>
               </li>
               <li>
                 <button 
+                  type="button"
                   onClick={() => onNavigate('proyectos')} 
-                  className="text-slate-600 hover:text-blue-600 transition-colors cursor-pointer"
+                  className="text-slate-600 hover:text-red-600 transition-colors cursor-pointer"
                 >
                   {t.nav.projects}
                 </button>
@@ -81,8 +79,9 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate, onOpenLegal }) =>
 
               <li>
                 <button 
+                  type="button"
                   onClick={() => onNavigate('contacto')} 
-                  className="text-blue-600 hover:text-blue-700 font-medium transition-colors cursor-pointer"
+                  className="text-red-600 hover:text-red-700 font-medium transition-colors cursor-pointer"
                 >
                   {t.footer.contactLink}
                 </button>
@@ -93,14 +92,15 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate, onOpenLegal }) =>
           {/* Legal & Compliance column */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-blue-600" />
+              <ShieldCheck className="w-4 h-4 text-red-600" />
               <span>Legal y Cumplimiento</span>
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <button 
+                  type="button"
                   onClick={() => onOpenLegal('privacy')} 
-                  className="text-slate-600 hover:text-blue-600 transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="text-slate-600 hover:text-red-600 transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   <Lock className="w-3.5 h-3.5 text-slate-400" />
                   <span>Política de Privacidad</span>
@@ -108,8 +108,9 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate, onOpenLegal }) =>
               </li>
               <li>
                 <button 
+                  type="button"
                   onClick={() => onOpenLegal('terms')} 
-                  className="text-slate-600 hover:text-blue-600 transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="text-slate-600 hover:text-red-600 transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   <FileText className="w-3.5 h-3.5 text-slate-400" />
                   <span>Términos y Condiciones</span>
@@ -117,8 +118,9 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate, onOpenLegal }) =>
               </li>
               <li>
                 <button 
+                  type="button"
                   onClick={() => onOpenLegal('cookies')} 
-                  className="text-slate-600 hover:text-blue-600 transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="text-slate-600 hover:text-red-600 transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   <Cookie className="w-3.5 h-3.5 text-slate-400" />
                   <span>Política de Cookies</span>
@@ -126,8 +128,9 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate, onOpenLegal }) =>
               </li>
               <li>
                 <button 
+                  type="button"
                   onClick={() => onOpenLegal('legal')} 
-                  className="text-slate-600 hover:text-blue-600 transition-colors cursor-pointer flex items-center gap-1.5"
+                  className="text-slate-600 hover:text-red-600 transition-colors cursor-pointer flex items-center gap-1.5"
                 >
                   <Scale className="w-3.5 h-3.5 text-slate-400" />
                   <span>Aviso Legal y Ley 5038</span>
@@ -143,20 +146,20 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate, onOpenLegal }) =>
             </h4>
             <div className="space-y-2 text-xs">
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-blue-600" />
-                <a href="tel:+18494680001" className="text-slate-900 hover:text-blue-600 font-semibold">
+                <Phone className="w-3.5 h-3.5 text-red-600" />
+                <a href="tel:+18494680001" className="text-slate-900 hover:text-red-600 font-semibold">
                   +1 (849) 468-0001
                 </a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-slate-400" />
-                <a href="mailto:contacto@gadmicon.com" className="text-slate-600 hover:text-blue-600">
+                <a href="mailto:contacto@gadmicon.com" className="text-slate-600 hover:text-red-600">
                   contacto@gadmicon.com
                 </a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-slate-400" />
-                <a href="mailto:operaciones@gadmicon.com" className="text-slate-600 hover:text-blue-600">
+                <a href="mailto:operaciones@gadmicon.com" className="text-slate-600 hover:text-red-600">
                   operaciones@gadmicon.com
                 </a>
               </div>
@@ -164,11 +167,11 @@ export const Footer: React.FC<FooterProps> = ({ t, onNavigate, onOpenLegal }) =>
 
             <div className="pt-4">
               <button
+                type="button"
                 onClick={scrollToTop}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-colors cursor-pointer text-xs shadow-2xs"
+                className="inline-flex items-center px-3 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition-colors cursor-pointer text-xs shadow-2xs"
               >
-                <ArrowUp className="w-3.5 h-3.5 text-blue-600" />
-                <span>{t.footer.backToTop}</span>
+                {t.footer.backToTop}
               </button>
             </div>
           </div>

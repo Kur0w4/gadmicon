@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import { 
-  Building2, 
   MapPin, 
   Phone, 
   Mail, 
   Clock, 
   Send, 
-  CheckCircle2, 
-  MessageSquare
+  CheckCircle2
 } from 'lucide-react';
 import { Translations } from '../i18n/translations';
+import { BrandLogo } from './BrandLogo';
 
 interface ContactSectionProps {
   t: Translations;
@@ -58,9 +57,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
             <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 space-y-6 shadow-sm">
               
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600">
-                  <Building2 className="w-5 h-5" />
-                </div>
+                <BrandLogo size="md" showText={false} />
                 <div>
                   <h3 className="text-base font-bold text-slate-900">GADMICON</h3>
                   <p className="text-xs text-slate-500">{t.contact.teamTitle}</p>
@@ -69,7 +66,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
 
               <div className="space-y-4 pt-2 text-sm text-slate-700">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-blue-600 shrink-0 mt-1" />
+                  <MapPin className="w-4 h-4 text-red-600 shrink-0 mt-1" />
                   <div>
                     <span className="font-semibold text-slate-900 block">{t.contact.officeTitle}</span>
                     <span className="text-slate-600 text-xs leading-relaxed block">
@@ -79,12 +76,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-blue-600 shrink-0 mt-1" />
+                  <Phone className="w-4 h-4 text-red-600 shrink-0 mt-1" />
                   <div>
                     <span className="font-semibold text-slate-900 block">{t.contact.phoneTitle}</span>
                     <a 
                       href="tel:+18494680001" 
-                      className="text-blue-600 hover:text-blue-700 transition-colors font-medium text-xs block"
+                      className="text-red-600 hover:text-red-700 transition-colors font-medium text-xs block"
                     >
                       +1 (849) 468-0001
                     </a>
@@ -95,18 +92,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-blue-600 shrink-0 mt-1" />
+                  <Mail className="w-4 h-4 text-red-600 shrink-0 mt-1" />
                   <div>
                     <span className="font-semibold text-slate-900 block">{t.contact.emailTitle}</span>
                     <a 
                       href="mailto:contacto@gadmicon.com" 
-                      className="text-slate-700 hover:text-blue-600 transition-colors text-xs block"
+                      className="text-slate-700 hover:text-red-600 transition-colors text-xs block"
                     >
                       contacto@gadmicon.com
                     </a>
                     <a 
                       href="mailto:operaciones@gadmicon.com" 
-                      className="text-slate-500 hover:text-blue-600 text-xs block"
+                      className="text-slate-500 hover:text-red-600 text-xs block"
                     >
                       operaciones@gadmicon.com
                     </a>
@@ -114,7 +111,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-blue-600 shrink-0 mt-1" />
+                  <Clock className="w-4 h-4 text-red-600 shrink-0 mt-1" />
                   <div>
                     <span className="font-semibold text-slate-900 block">{t.contact.hoursTitle}</span>
                     <span className="text-slate-600 text-xs block">
@@ -184,7 +181,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder={t.contact.fullNamePlaceholder}
-                        className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                        className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500"
                       />
                     </div>
 
@@ -198,7 +195,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder={t.contact.phonePlaceholder}
-                        className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                        className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500"
                       />
                     </div>
                   </div>
@@ -214,7 +211,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={t.contact.emailPlaceholder}
-                        className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                        className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500"
                       />
                     </div>
 
@@ -227,7 +224,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                         value={condoName}
                         onChange={(e) => setCondoName(e.target.value)}
                         placeholder={t.contact.propertyPlaceholder}
-                        className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                        className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500"
                       />
                     </div>
                   </div>
@@ -241,14 +238,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder={t.contact.messagePlaceholder}
-                      className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-none"
+                      className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all shadow-xs flex items-center justify-center gap-2 mt-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition-all shadow-xs flex items-center justify-center gap-2 mt-2 cursor-pointer disabled:opacity-50"
                   >
                     {loading ? (
                       <span>{t.contact.submitting}</span>

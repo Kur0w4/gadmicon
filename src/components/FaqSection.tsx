@@ -66,7 +66,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ t }) => {
                     {faq.q}
                   </span>
                   <span className="text-slate-500 shrink-0">
-                    {isOpen ? <ChevronUp className="w-4 h-4 text-blue-600" /> : <ChevronDown className="w-4 h-4" />}
+                    {isOpen ? <ChevronUp className="w-4 h-4 text-red-600" /> : <ChevronDown className="w-4 h-4" />}
                   </span>
                 </button>
 

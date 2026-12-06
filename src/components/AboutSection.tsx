@@ -64,7 +64,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
       {/* Sección Principal: Sobre Nosotros */}
       <section id="nosotros" className="py-20 bg-white relative border-t border-slate-200 overflow-hidden">
         {/* Background soft ambient */}
-        <div className="absolute top-1/2 left-0 w-80 h-80 bg-sky-100/50 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute top-1/2 left-0 w-80 h-80 bg-red-100/40 blur-[120px] rounded-full pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -93,7 +93,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
                   onClick={handleContact}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-base transition-colors shadow-sm cursor-pointer"
                 >
-                  <PhoneCall className="w-5 h-5 text-sky-400" />
+                  <PhoneCall className="w-5 h-5 text-red-400" />
                   <span>{t.about.ctaButton}</span>
                 </button>
               </div>
@@ -178,12 +178,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
               return (
                 <div
                   key={card.title}
-                  className="group rounded-2xl border border-slate-200/90 bg-white p-7 sm:p-8 shadow-xs hover:shadow-md hover:border-sky-200 transition-all duration-200 flex flex-col justify-start"
+                  className="group rounded-2xl border border-slate-200/90 bg-white p-7 sm:p-8 shadow-xs hover:shadow-md hover:border-red-200 transition-all duration-200 flex flex-col justify-start"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center mb-5 group-hover:scale-105 group-hover:bg-sky-600 group-hover:text-white transition-all duration-300 shadow-xs">
+                  <div className="w-12 h-12 rounded-xl bg-red-50 border border-red-100 text-red-600 flex items-center justify-center mb-5 group-hover:scale-105 group-hover:bg-red-600 group-hover:text-white transition-all duration-300 shadow-xs">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h4 className="text-xl font-bold text-slate-900 mb-3 tracking-tight group-hover:text-sky-700 transition-colors">
+                  <h4 className="text-xl font-bold text-slate-900 mb-3 tracking-tight group-hover:text-red-700 transition-colors">
                     {card.title}
                   </h4>
                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">

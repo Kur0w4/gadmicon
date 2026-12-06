@@ -5,9 +5,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import {
-  Calculator,
-  ChevronRight,
-  Building2,
+  Layers,
   Home,
   Palmtree,
   Crown,
@@ -34,6 +32,7 @@ interface QuoteSectionProps {
   t: Translations;
   currency: Currency;
   onNavigateToContact: () => void;
+  onBack?: () => void;
   preset?: QuotePreset;
 }
 
@@ -53,7 +52,7 @@ const CONDO_PROFILES: CondoProfileConfig[] = [
     propType: 'torre',
     defaultUnits: 36,
     defaultServices: ['contable', 'mantenimiento', 'conserjeria'],
-    icon: Building2,
+    icon: Layers,
   },
   {
     id: 'residencial',
@@ -140,6 +139,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
   t,
   currency,
   onNavigateToContact,
+  onBack,
   preset,
 }) => {
   const q = t.quote;
@@ -217,18 +217,26 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
     propType;
 
   return (
-    <section id="cotizacion" className="py-20 bg-slate-50 border-t border-slate-200/80">
+    <section id="cotizacion" className="py-12 sm:py-16 bg-slate-50 min-h-[calc(100vh-5rem)]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Section Header */}
+        {onBack && (
+          <div className="mb-6">
+            <button
+              type="button"
+              onClick={onBack}
+              className="px-4 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              {t.footer.backToTop === 'Volver al inicio' ? 'Volver al inicio' : t.nav.home}
+            </button>
+          </div>
+        )}
+
+        {/* Page Header */}
         <div className="text-center mb-10">
-          <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-blue-700 bg-blue-50 border border-blue-200/80 rounded-full px-4 py-1.5 mb-3 shadow-2xs">
-            <Calculator className="w-4 h-4 text-blue-600" />
-            {q.badge}
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
             {q.title}
-          </h2>
+          </h1>
           <p className="text-slate-500 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             {q.subtitle}
           </p>
@@ -242,11 +250,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                 onClick={() => setMode('guided')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   mode === 'guided'
-                    ? 'bg-white text-blue-700 shadow-xs border border-slate-200 font-bold'
+                    ? 'bg-white text-red-700 shadow-xs border border-slate-200 font-bold'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                <Sparkles className="w-3.5 h-3.5 text-red-600" />
                 <span>{q.modeGuided}</span>
               </button>
               <button
@@ -255,7 +263,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                 onClick={() => setMode('manual')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                   mode === 'manual'
-                    ? 'bg-white text-blue-700 shadow-xs border border-slate-200 font-bold'
+                    ? 'bg-white text-red-700 shadow-xs border border-slate-200 font-bold'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -276,10 +284,10 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
               {/* Step 1: Condominium profile */}
               <div>
                 <div className="mb-4">
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center font-bold">1</span>
+                  <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-full bg-red-100 text-red-700 text-xs flex items-center justify-center font-bold">1</span>
                     {q.condoSelectionTitle}
-                  </h3>
+                  </h2>
                   <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
                     {q.condoSelectionSubtitle}
                   </p>
@@ -298,20 +306,20 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                         onClick={() => handleSelectProfile(profile)}
                         className={`text-left p-4 rounded-xl border-2 transition-all relative flex flex-col justify-between cursor-pointer ${
                           isSelected
-                            ? 'bg-blue-50/70 border-blue-600 shadow-xs ring-2 ring-blue-500/10'
-                            : 'bg-white border-slate-200/90 hover:border-blue-300 hover:bg-slate-50/50'
+                            ? 'bg-red-50/70 border-red-600 shadow-xs ring-2 ring-red-500/10'
+                            : 'bg-white border-slate-200/90 hover:border-red-300 hover:bg-slate-50/50'
                         }`}
                       >
                         <div className="space-y-2">
                           <div className="flex items-center justify-between gap-2">
                             <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                              isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'
+                              isSelected ? 'bg-red-600 text-white' : 'bg-slate-100 text-slate-700'
                             }`}>
                               <Icon className="w-4 h-4" />
                             </div>
                             <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
                               isSelected
-                                ? 'bg-blue-100 text-blue-800 border-blue-200 font-bold'
+                                ? 'bg-red-100 text-red-800 border-red-200 font-bold'
                                 : 'bg-slate-100 text-slate-600 border-slate-200'
                             }`}>
                               {info.unitsHint}
@@ -319,11 +327,11 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                           </div>
 
                           <div>
-                            <h4 className={`text-sm font-bold ${
-                              isSelected ? 'text-blue-900' : 'text-slate-900'
+                            <h3 className={`text-sm font-bold ${
+                              isSelected ? 'text-red-900' : 'text-slate-900'
                             }`}>
                               {info.name}
-                            </h4>
+                            </h3>
                             <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
                               {info.desc}
                             </p>
@@ -331,7 +339,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                         </div>
 
                         {isSelected && (
-                          <div className="mt-3 pt-2.5 border-t border-blue-200/80 flex items-center gap-1.5 text-xs font-semibold text-blue-700">
+                          <div className="mt-3 pt-2.5 border-t border-red-200/80 flex items-center gap-1.5 text-xs font-semibold text-red-700">
                             <Check className="w-3.5 h-3.5" />
                             <span>{q.badge}</span>
                           </div>
@@ -369,7 +377,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                       onChange={(e) =>
                         setUnits(Math.max(1, Math.min(250, Number(e.target.value) || 1)))
                       }
-                      className="w-16 h-9 text-center bg-white border border-slate-200 rounded-lg font-bold text-slate-900 text-sm shadow-2xs focus:outline-blue-500"
+                      className="w-16 h-9 text-center bg-white border border-slate-200 rounded-lg font-bold text-slate-900 text-sm shadow-2xs focus:outline-red-500"
                     />
                     <button
                       type="button"
@@ -387,10 +395,10 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
               {/* Step 2: Gadmicon Services selection */}
               <div>
                 <div className="mb-4">
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 text-xs flex items-center justify-center font-bold">2</span>
+                  <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-full bg-red-100 text-red-700 text-xs flex items-center justify-center font-bold">2</span>
                     {q.servicesSelectionTitle}
-                  </h3>
+                  </h2>
                   <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
                     {q.servicesSelectionSubtitle}
                   </p>
@@ -409,14 +417,14 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                         onClick={() => toggleService(id)}
                         className={`p-3.5 rounded-xl border text-left transition-all flex items-start gap-3 cursor-pointer ${
                           checked
-                            ? 'bg-blue-50/70 border-blue-400 text-slate-900 shadow-2xs'
-                            : 'bg-white border-slate-200 text-slate-600 hover:border-blue-200 hover:bg-slate-50/50'
+                            ? 'bg-red-50/70 border-red-400 text-slate-900 shadow-2xs'
+                            : 'bg-white border-slate-200 text-slate-600 hover:border-red-200 hover:bg-slate-50/50'
                         }`}
                       >
                         <span
                           className={`w-5 h-5 rounded-md border flex-shrink-0 flex items-center justify-center mt-0.5 transition-colors ${
                             checked
-                              ? 'bg-blue-600 border-blue-600 text-white'
+                              ? 'bg-red-600 border-red-600 text-white'
                               : 'bg-white border-slate-300'
                           }`}
                         >
@@ -426,10 +434,10 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-1 mb-1">
                             <span className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                              <Icon className="w-4 h-4 text-blue-600 flex-shrink-0" />
+                              <Icon className="w-4 h-4 text-red-600 flex-shrink-0" />
                               {label}
                             </span>
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800 flex-shrink-0">
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-red-100 text-red-800 flex-shrink-0">
                               {info.tag}
                             </span>
                           </div>
@@ -461,8 +469,8 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                       onClick={() => setPropType(id)}
                       className={`py-2.5 px-3 rounded-xl text-sm font-medium border transition-all cursor-pointer ${
                         propType === id
-                          ? 'bg-blue-600 text-white border-blue-600 shadow-xs font-semibold'
-                          : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300'
+                          ? 'bg-red-600 text-white border-red-600 shadow-xs font-semibold'
+                          : 'bg-white text-slate-700 border-slate-200 hover:border-red-300'
                       }`}
                     >
                       {label}
@@ -477,7 +485,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                   <label className="text-sm font-semibold text-slate-800">
                     {q.unitsLabel}
                   </label>
-                  <span className="text-sm font-bold text-blue-700 bg-blue-50 border border-blue-200/80 px-3 py-0.5 rounded-full">
+                  <span className="text-sm font-bold text-red-700 bg-red-50 border border-red-200/80 px-3 py-0.5 rounded-full">
                     {units} {q.unitsWord}
                   </span>
                 </div>
@@ -487,7 +495,7 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                   max={150}
                   value={units}
                   onChange={(e) => setUnits(Number(e.target.value))}
-                  className="w-full accent-blue-600 h-2 rounded-full cursor-pointer bg-slate-200"
+                  className="w-full accent-red-600 h-2 rounded-full cursor-pointer bg-slate-200"
                 />
                 <div className="flex justify-between text-xs text-slate-400 mt-1">
                   <span>1</span>
@@ -512,13 +520,13 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
                         onClick={() => toggleService(id)}
                         className={`flex items-center gap-3 p-3 rounded-xl border text-sm text-left transition-all cursor-pointer ${
                           checked
-                            ? 'bg-blue-50 border-blue-200 text-blue-900 font-semibold shadow-2xs'
-                            : 'bg-white border-slate-200 text-slate-600 hover:border-blue-200'
+                            ? 'bg-red-50 border-red-200 text-red-900 font-semibold shadow-2xs'
+                            : 'bg-white border-slate-200 text-slate-600 hover:border-red-200'
                         }`}
                       >
                         <span
                           className={`w-4 h-4 rounded border flex-shrink-0 flex items-center justify-center transition-colors ${
-                            checked ? 'bg-blue-600 border-blue-600 text-white' : 'border-slate-300'
+                            checked ? 'bg-red-600 border-red-600 text-white' : 'border-slate-300'
                           }`}
                         >
                           {checked && <Check className="w-3 h-3 stroke-[3]" />}
@@ -534,17 +542,17 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
           )}
 
           {/* Estimate result card */}
-          <div className="bg-gradient-to-br from-blue-600 to-sky-600 rounded-2xl p-6 sm:p-7 text-white text-center shadow-md space-y-2">
-            <p className="text-xs sm:text-sm font-semibold tracking-wide uppercase text-blue-100">
+          <div className="bg-gradient-to-br from-red-600 to-red-700 rounded-2xl p-6 sm:p-7 text-white text-center shadow-md space-y-2">
+            <p className="text-xs sm:text-sm font-semibold tracking-wide uppercase text-red-100">
               {q.estimateLabel}
             </p>
             <p className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
               {fmt(low, currency)} – {fmt(high, currency)}
             </p>
-            <p className="text-xs text-blue-100 font-medium">
+            <p className="text-xs text-red-100 font-medium">
               {q.summaryPrefix}: <span className="font-semibold">{currentPropLabel}</span> • {units} {q.unitsWord} • {selectedServices.size} {q.servicesWord}
             </p>
-            <p className="text-[11px] text-blue-100/80 pt-1">
+            <p className="text-[11px] text-red-100/80 pt-1">
               {q.disclaimer}
             </p>
           </div>
@@ -555,16 +563,15 @@ export const QuoteSection: React.FC<QuoteSectionProps> = ({
               type="button"
               id="quote-submit-cta-btn"
               onClick={onNavigateToContact}
-              className="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base px-8 py-3.5 rounded-xl transition-all shadow-sm hover:shadow cursor-pointer w-full sm:w-auto"
+              className="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white font-semibold text-sm sm:text-base px-8 py-3.5 rounded-xl transition-colors shadow-sm hover:shadow cursor-pointer w-full sm:w-auto"
             >
-              <span>{q.ctaButton}</span>
-              <ChevronRight className="w-4 h-4" />
+              {q.ctaButton}
             </button>
 
             <button
               type="button"
               onClick={() => setMode(mode === 'guided' ? 'manual' : 'guided')}
-              className="text-xs font-semibold text-blue-600 hover:text-blue-800 underline underline-offset-4 cursor-pointer pt-1"
+              className="text-xs font-semibold text-red-600 hover:text-red-800 underline underline-offset-4 cursor-pointer pt-1"
             >
               {mode === 'guided' ? q.switchToManual : q.switchToGuided}
             </button>

@@ -1,7 +1,8 @@
 import React from 'react';
-import { Building2, Globe, ChevronRight, Menu, X } from 'lucide-react';
+import { Globe, Menu, X } from 'lucide-react';
 import { Currency, Language } from '../types';
 import { Translations } from '../i18n/translations';
+import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
   currentLang: Language;
@@ -28,7 +29,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'home', label: t.nav.home },
     { id: 'servicios', label: t.nav.services },
     { id: 'proyectos', label: t.nav.projects },
-    { id: 'cotizacion', label: t.nav.quote },
     { id: 'contacto', label: t.nav.contact },
   ];
 
@@ -39,30 +39,15 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Logo Brand */}
           <button
+            type="button"
             id="brand-logo-btn"
             onClick={() => {
               onNavigate('home');
               setMobileMenuOpen(false);
             }}
-            className="flex items-center gap-3 group text-left focus:outline-none cursor-pointer"
+            className="group text-left cursor-pointer"
           >
-            <div className="w-10 h-10">
-              <div className="w-full h-full flex items-center justify-center transition-colors">
-                <img
-                  src="/build/assets/gadmicon.png"
-                  alt="Logo GADMICON"
-                  className="w-full h-full object-contain"
-
-                />
-              </div>
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xl font-bold tracking-wider text-slate-900 font-sans">
-                  GADMICON
-                </span>
-              </div>
-            </div>
+            <BrandLogo size="md" />
           </button>
 
           {/* Desktop Navigation Links */}
@@ -134,21 +119,24 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Direct CTA */}
             <button
+              type="button"
               id="navbar-cta-contact-btn"
               onClick={() => onNavigate('cotizacion')}
-              className="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold text-xs tracking-wide transition-all shadow-sm hover:shadow flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold text-xs tracking-wide transition-colors shadow-sm hover:shadow cursor-pointer"
             >
-              <span>{t.nav.ctaContact}</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+              {t.nav.ctaContact}
             </button>
           </div>
 
           {/* Mobile menu hamburger */}
           <div className="flex md:hidden items-center gap-2">
             <button
+              type="button"
               id="mobile-menu-toggle-btn"
+              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-600 hover:text-slate-900 bg-white border border-slate-200 shadow-2xs"
+              className="p-2.5 rounded-lg text-slate-600 hover:text-slate-900 bg-white border border-slate-200 shadow-2xs cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -208,14 +196,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <div className="pt-2">
             <button
+              type="button"
               onClick={() => {
                 onNavigate('cotizacion');
                 setMobileMenuOpen(false);
               }}
-              className="w-full py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold text-xs tracking-wide transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full py-3 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold text-xs tracking-wide transition-colors shadow-sm cursor-pointer"
             >
-              <span>{t.nav.ctaContact}</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+              {t.nav.ctaContact}
             </button>
           </div>
         </div>

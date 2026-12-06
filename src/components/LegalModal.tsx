@@ -20,7 +20,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-slate-200 bg-slate-50 rounded-t-2xl">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-blue-100 rounded-xl text-blue-600">
+            <div className="p-2.5 bg-red-100 rounded-xl text-red-600">
               {type === 'privacy' && <Lock className="w-6 h-6" />}
               {type === 'terms' && <FileText className="w-6 h-6" />}
               {type === 'cookies' && <Cookie className="w-6 h-6" />}
@@ -50,7 +50,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
         <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm text-slate-600 leading-relaxed">
           {type === 'privacy' && (
             <>
-              <div className="p-4 bg-sky-50 border border-sky-200 rounded-xl text-sky-900 text-xs leading-normal">
+              <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-red-900 text-xs leading-normal">
                 <strong>Cumplimiento de la Ley 172-13:</strong> GADMICON S.R.L. cumple estrictamente con la legislación de la República Dominicana sobre protección de datos personales y habeas data. Sus datos personales no serán vendidos ni compartidos sin su consentimiento previo.
               </div>
 
@@ -212,7 +212,7 @@ export const CookieBanner: React.FC<{ onOpenPolicy: () => void }> = ({ onOpenPol
   return (
     <div className="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-md z-40 bg-slate-900/95 backdrop-blur-md text-white p-5 rounded-2xl shadow-2xl border border-slate-800 flex flex-col gap-3 transition-all">
       <div className="flex items-start gap-3">
-        <Cookie className="w-6 h-6 text-sky-400 shrink-0 mt-0.5" />
+        <Cookie className="w-6 h-6 text-red-400 shrink-0 mt-0.5" />
         <div className="text-xs leading-relaxed text-slate-300">
           <p className="font-semibold text-white mb-1 text-sm">Aviso sobre Uso de Cookies</p>
           Utilizamos cookies propias y de análisis para garantizar la seguridad, personalizar idioma y moneda, y mejorar la experiencia de uso del portal según los estándares legales.
@@ -220,14 +220,16 @@ export const CookieBanner: React.FC<{ onOpenPolicy: () => void }> = ({ onOpenPol
       </div>
       <div className="flex items-center justify-end gap-3 pt-1">
         <button
+          type="button"
           onClick={onOpenPolicy}
-          className="text-xs text-sky-400 hover:text-sky-300 font-medium underline cursor-pointer"
+          className="text-xs text-red-400 hover:text-red-300 font-medium underline cursor-pointer"
         >
           Más información
         </button>
         <button
+          type="button"
           onClick={handleAccept}
-          className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition-colors cursor-pointer"
         >
           <Check className="w-4 h-4" />
           Aceptar todas

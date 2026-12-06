@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Check, Clock, ShieldCheck, ArrowRight } from 'lucide-react';
+import { X, Check, Clock, ShieldCheck } from 'lucide-react';
 import { Translations } from '../i18n/translations';
 
 export interface ServiceItem {
@@ -81,7 +81,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
 
             {/* Badge on top left */}
             <div className="absolute top-4 left-4">
-              <span className="px-3 py-1 rounded-lg bg-white/90 backdrop-blur-md text-blue-700 border border-blue-200 text-xs font-bold uppercase tracking-wider shadow-xs">
+              <span className="px-3 py-1 rounded-lg bg-white/90 backdrop-blur-md text-red-700 border border-red-200 text-xs font-bold uppercase tracking-wider shadow-xs">
                 {t.services.badge}
               </span>
             </div>
@@ -117,7 +117,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             {service.details?.scope && (
               <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 p-5 space-y-3">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-blue-600 inline-block" />
+                  <span className="w-2 h-2 rounded-full bg-red-600 inline-block" />
                   {t.services.scopeTitle}
                 </h4>
                 <ul className="space-y-2.5">
@@ -139,7 +139,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                 {/* Benefit Card */}
                 <div className="p-4 rounded-xl border border-slate-200/90 bg-white shadow-2xs flex flex-col justify-between">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                    <ShieldCheck className="w-4 h-4 text-blue-600" />
+                    <ShieldCheck className="w-4 h-4 text-red-600" />
                     <span>{t.services.benefitTitle}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">
@@ -150,7 +150,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                 {/* Modality Card */}
                 <div className="p-4 rounded-xl border border-slate-200/90 bg-white shadow-2xs flex flex-col justify-between">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-                    <Clock className="w-4 h-4 text-sky-600" />
+                    <Clock className="w-4 h-4 text-red-600" />
                     <span>{t.services.modalityTitle}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">
@@ -176,11 +176,11 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
               </button>
 
               <button
+                type="button"
                 onClick={() => onQuoteClick(service.id)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs sm:text-sm transition-colors shadow-sm cursor-pointer"
+                className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer"
               >
-                <span>{t.services.modalCta}</span>
-                <ArrowRight className="w-4 h-4 text-sky-400" />
+                {t.services.modalCta}
               </button>
             </div>
           </div>

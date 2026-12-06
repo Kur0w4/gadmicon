@@ -10,7 +10,7 @@ import {
   ShieldCheck, 
   Clock, 
   MessageSquare,
-  Building2
+  Home
 } from 'lucide-react';
 import { PortfolioProject, Language } from '../types';
 import { Translations } from '../i18n/translations';
@@ -165,7 +165,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             </div>
 
             {/* Project Badge */}
-            <div className="absolute top-4 left-4 px-3 py-1 rounded-lg bg-white/90 backdrop-blur-md text-blue-700 border border-blue-200 text-xs font-bold uppercase tracking-wider shadow-xs">
+            <div className="absolute top-4 left-4 px-3 py-1 rounded-lg bg-white/90 backdrop-blur-md text-red-700 border border-red-200 text-xs font-bold uppercase tracking-wider shadow-xs">
               {project.category}
             </div>
           </div>
@@ -179,7 +179,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   onClick={() => setActivePhotoIdx(idx)}
                   className={`relative shrink-0 w-16 h-12 rounded-lg overflow-hidden border transition-all cursor-pointer ${
                     activePhotoIdx === idx
-                      ? 'border-blue-500 ring-2 ring-blue-400/40 scale-105'
+                      ? 'border-red-500 ring-2 ring-red-400/40 scale-105'
                       : 'border-slate-200 opacity-60 hover:opacity-100'
                   }`}
                 >
@@ -202,7 +202,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 {/* Location with Google Maps subtext redirect */}
                 <div className="mt-2 space-y-1">
                   <div className="flex items-center gap-1.5 text-sm text-slate-700">
-                    <MapPin className="w-4 h-4 text-blue-600 shrink-0" />
+                    <MapPin className="w-4 h-4 text-red-600 shrink-0" />
                     <span className="font-medium">{project.location}</span>
                   </div>
 
@@ -210,7 +210,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                     href={googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 hover:underline pl-5.5 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:text-red-800 hover:underline pl-5.5 transition-colors cursor-pointer"
                   >
                     <span>{t.projects.viewOnMap}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -229,7 +229,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/90 shadow-2xs">
                 <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
-                  <Building2 className="w-3.5 h-3.5 text-blue-600" />
+                  <Home className="w-3.5 h-3.5 text-red-600" />
                   <span>{t.projects.unitsLabel}</span>
                 </div>
                 <div className="text-sm font-bold text-slate-900 mt-1">
@@ -249,7 +249,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
               <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/90 shadow-2xs">
                 <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
-                  <Clock className="w-3.5 h-3.5 text-sky-600" />
+                  <Clock className="w-3.5 h-3.5 text-red-600" />
                   <span>{t.projects.technicalInspection}</span>
                 </div>
                 <div className="text-sm font-bold text-slate-900 mt-1">
@@ -259,7 +259,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
               <div className="p-3.5 rounded-xl bg-slate-50/70 border border-slate-200/90 shadow-2xs">
                 <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-semibold uppercase tracking-wider">
-                  <MessageSquare className="w-3.5 h-3.5 text-indigo-600" />
+                  <MessageSquare className="w-3.5 h-3.5 text-red-600" />
                   <span>{t.projects.residentSupport}</span>
                 </div>
                 <div className="text-sm font-bold text-slate-900 mt-1">
@@ -271,13 +271,13 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             {/* Gadmicon Services Delivered in this Condominium */}
             <div className="rounded-xl border border-slate-200/90 bg-slate-50/70 p-5 space-y-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-blue-600" />
+                <ShieldCheck className="w-4 h-4 text-red-600" />
                 <span>{t.projects.servicesTitle}</span>
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {servicesList.map((srv, idx) => (
                   <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    <div className="w-4 h-4 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-4 h-4 rounded-full bg-red-100 text-red-700 flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3 h-3 stroke-[2.5]" />
                     </div>
                     <span className="font-medium">{srv}</span>
@@ -304,10 +304,10 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 {onNavigateToQuote && (
                   <button
+                    type="button"
                     onClick={() => { onClose(); onNavigateToQuote(project.category); }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors cursor-pointer flex-1 sm:flex-none justify-center"
+                    className="inline-flex items-center px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors cursor-pointer flex-1 sm:flex-none justify-center"
                   >
-                    <ChevronRight className="w-3.5 h-3.5" />
                     {t.projects.quoteProject}
                   </button>
                 )}
