@@ -41,7 +41,7 @@ export const WhatsAppWidget: React.FC = () => {
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-full bg-white p-1.5 shrink-0 flex items-center justify-center shadow-xs">
                 <img
-                  src="/build/assets/gadmicon.png"
+                  src="/gadmicon.png"
                   alt="Gadmicon"
                   width={32}
                   height={32}

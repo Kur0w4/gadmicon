@@ -137,6 +137,10 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
               animate={{ opacity: 1 }}
               transition={{ duration: 0.3 }}
               className="w-full h-full object-cover"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = '/images/gadmicon_hero_building.png';
+              }}
             />
 
             {/* Navigation Arrows */}

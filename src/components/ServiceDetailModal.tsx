@@ -76,6 +76,10 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
               src={imageUrl}
               alt={service.title}
               className="w-full h-full object-cover"
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = '/images/gadmicon_hero_building.png';
+              }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent" />
 

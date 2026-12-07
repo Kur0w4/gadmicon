@@ -13,7 +13,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 'md', showText = tr
     <div className="flex items-center gap-3">
       <div className={`${dim} shrink-0 flex items-center justify-center`}>
         <img
-          src="/build/assets/gadmicon.png"
+          src="/gadmicon.png"
           alt="Logo GADMICON"
           width={size === 'sm' ? 32 : 40}
           height={size === 'sm' ? 32 : 40}
