@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Sparkles } from 'lucide-react';
 import { Translations } from '../i18n/translations';
 import { ServiceDetailModal, ServiceItem } from './ServiceDetailModal';
 
@@ -12,13 +11,13 @@ interface ServicesSectionProps {
 // Map service IDs to local images and fallback Unsplash URLs
 const SERVICE_IMAGES: Record<string, string> = {
   'gestion-integral':
-    '/images/services/service_gestion_integral_1791104752657.png',
+    '/images/services/service_gestion_integral_1791104752657.webp',
   'mantenimiento-tecnico':
-    '/images/services/service_mantenimiento_1791104773304.png',
+    '/images/services/service_mantenimiento_1791104773304.webp',
   'housekeeping-5star':
-    '/images/services/service_housekeeping_1791104802539.png',
+    '/images/services/service_housekeeping_1791104802539.webp',
   'renta-vacacional':
-    '/images/services/service_renta_vacacional_1791104832844.png',
+    '/images/services/service_renta_vacacional_1791104832844.webp',
   'auditoria-dgii':
     'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80',
   'tecnologia-supabase':
@@ -34,7 +33,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ t, onNavigateT
 
         {/* Section Header */}
         <div className="mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-slate-900 tracking-tight">
             {t.services.title}
           </h2>
           <p className="text-slate-500 text-base sm:text-lg mt-3 max-w-2xl leading-relaxed">
@@ -42,67 +41,18 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ t, onNavigateT
           </p>
         </div>
 
-        {/* Service Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <ul className="border-t border-slate-900">
           {t.services.items.map((item) => (
-            <div
-              key={item.id}
-              id={`service-card-${item.id}`}
-              onClick={() => setActiveService(item)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setActiveService(item);
-                }
-              }}
-              className="group relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-xs hover:shadow-xl hover:border-red-300 transition-all duration-300 flex flex-col cursor-pointer text-left focus:outline-hidden focus:ring-2 focus:ring-red-500/50"
-            >
-              {/* Image */}
-              <div className="relative h-52 sm:h-60 overflow-hidden bg-slate-100 shrink-0">
-                <img
-                  src={SERVICE_IMAGES[item.id]}
-                  alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = '/images/gadmicon_hero_building.png';
-                  }}
-                />
-                {/* Subtle dark gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/15 to-transparent" />
-
-                {/* Hover Quick Action Pill */}
-                <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-bold text-red-700 shadow-xs">
-                    <Sparkles className="w-3.5 h-3.5 text-red-600" />
-                    <span>{t.services.viewDetails}</span>
-                  </span>
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="p-6 flex flex-col flex-1 justify-between space-y-4">
-                <div>
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2 group-hover:text-red-700 transition-colors leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-slate-500 leading-relaxed line-clamp-3">
-                    {item.desc}
-                  </p>
-                </div>
-
-                {/* Card Footer Action */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-red-600 font-semibold text-xs sm:text-sm group-hover:text-red-700 transition-colors">
-                  <span>{t.services.viewDetails}</span>
-                </div>
-              </div>
-            </div>
+            <li key={item.id} className="border-b border-slate-300">
+              <button type="button" onClick={() => setActiveService(item)} aria-haspopup="dialog"
+                className="group w-full grid grid-cols-[5rem_1fr] md:grid-cols-[11rem_1fr_1.2fr] items-center gap-4 md:gap-8 py-5 text-left cursor-pointer hover:bg-slate-50">
+                <img src={SERVICE_IMAGES[item.id]} alt="" loading="lazy" width={352} height={220} className="w-full aspect-[8/5] object-cover" />
+                <h3 className="text-lg md:text-2xl font-semibold tracking-tight group-hover:text-red-700">{item.title}</h3>
+                <p className="col-span-2 md:col-span-1 text-slate-600 leading-relaxed">{item.desc}</p>
+              </button>
+            </li>
           ))}
-        </div>
-
+        </ul>
       </div>
 
       {/* Modal View for Service Details */}

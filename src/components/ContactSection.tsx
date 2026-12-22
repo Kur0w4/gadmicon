@@ -37,12 +37,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
   };
 
   return (
-    <section id="contacto" className="py-20 bg-white relative border-t border-slate-200">
+    <section id="contacto" className="py-24 bg-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="max-w-3xl mb-14">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight">
             {t.contact.title}
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-2">
@@ -54,7 +54,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
           
           {/* Left: Contact Info & Address */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 space-y-6 shadow-sm">
+            <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 space-y-6">
               
               <div className="flex items-center gap-3">
                 <BrandLogo size="md" showText={false} />
@@ -70,7 +70,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                   <div>
                     <span className="font-semibold text-slate-900 block">{t.contact.officeTitle}</span>
                     <span className="text-slate-600 text-xs leading-relaxed block">
-                      {t.contact.officeAddress}
+                      Calle Gral. Eusebio Manzueta No. F-23, Módulo B, Los Jardines Metropolitanos, Santiago, Rep. Dominicana
                     </span>
                   </div>
                 </div>
@@ -80,10 +80,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                   <div>
                     <span className="font-semibold text-slate-900 block">{t.contact.phoneTitle}</span>
                     <a 
-                      href="tel:+18494680001" 
+                      href="tel:+18097990916" 
                       className="text-red-600 hover:text-red-700 transition-colors font-medium text-xs block"
                     >
-                      +1 (849) 468-0001
+                      809-799-0916
                     </a>
                     <span className="text-slate-400 text-[11px] block mt-0.5">
                       {t.contact.phoneDesc}
@@ -96,16 +96,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                   <div>
                     <span className="font-semibold text-slate-900 block">{t.contact.emailTitle}</span>
                     <a 
-                      href="mailto:contacto@gadmicon.com" 
+                      href="mailto:gadmicon@gmail.com" 
                       className="text-slate-700 hover:text-red-600 transition-colors text-xs block"
                     >
-                      contacto@gadmicon.com
-                    </a>
-                    <a 
-                      href="mailto:operaciones@gadmicon.com" 
-                      className="text-slate-500 hover:text-red-600 text-xs block"
-                    >
-                      operaciones@gadmicon.com
+                      gadmicon@gmail.com
                     </a>
                   </div>
                 </div>
@@ -124,7 +118,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 leading-relaxed shadow-2xs">
+              <div className="p-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 leading-relaxed">
                 {t.contact.visitQuestion}
               </div>
 
@@ -133,7 +127,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
 
           {/* Right: Message Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
               
               {submitted ? (
                 <div className="py-12 text-center space-y-4">
@@ -245,7 +239,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ t, onSuccess }) 
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition-all shadow-xs flex items-center justify-center gap-2 mt-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer disabled:opacity-50"
                   >
                     {loading ? (
                       <span>{t.contact.submitting}</span>

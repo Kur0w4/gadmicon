@@ -41,7 +41,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ t }) => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
             Claridad y respuestas para propietarios y juntas
           </h2>
           <p className="text-slate-600 text-sm mt-2">
@@ -55,7 +55,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ t }) => {
             return (
               <div
                 key={idx}
-                className="rounded-xl bg-white border border-slate-200 shadow-2xs hover:border-slate-300 transition-colors overflow-hidden"
+                className="rounded-xl bg-white border border-slate-200 hover:border-slate-300 transition-colors overflow-hidden"
               >
                 <button
                   type="button"

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { MapPin, Images } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { MapPin, Search } from 'lucide-react';
 import { PortfolioProject, Language } from '../types';
 import { Translations } from '../i18n/translations';
 import { ProjectDetailModal } from './ProjectDetailModal';
@@ -17,29 +17,26 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   t,
   onNavigateToQuote,
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [zoneQuery, setZoneQuery] = useState<string>('');
   const [activeModalProject, setActiveModalProject] = useState<PortfolioProject | null>(null);
 
-  const categories = [
-    { id: 'all', label: t.projects.categories.all },
-    { id: 'torre', label: t.projects.categories.torres },
-    { id: 'villa', label: t.projects.categories.villas },
-    { id: 'penthouse', label: t.projects.categories.penthouses },
-    { id: 'residence', label: t.projects.categories.playa },
-  ];
-
-  const filteredProjects = selectedCategory === 'all'
-    ? projects
-    : projects.filter((p) => p.category === selectedCategory);
+  const filteredProjects = useMemo(() => {
+    const q = zoneQuery.trim().toLowerCase();
+    if (!q) return projects;
+    return projects.filter(
+      (p) =>
+        p.location.toLowerCase().includes(q) ||
+        p.title.toLowerCase().includes(q)
+    );
+  }, [projects, zoneQuery]);
 
   return (
     <section id="proyectos" className="py-16 sm:py-24 bg-white relative border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
           <div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight">
               {t.projects.title}
             </h2>
             <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl leading-relaxed">
@@ -47,120 +44,67 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             </p>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-2xs self-start md:self-auto">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                id={`cat-filter-${cat.id}`}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
-                  selectedCategory === cat.id
-                    ? 'bg-red-50 text-red-700 font-semibold shadow-xs border border-red-200'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
+          {/* Zone Search */}
+          <div className="w-full md:w-80">
+            <label htmlFor="zone-search-input" className="sr-only">
+              Buscar por zona
+            </label>
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                id="zone-search-input"
+                type="search"
+                value={zoneQuery}
+                onChange={(e) => setZoneQuery(e.target.value)}
+                placeholder="Buscar por zona (ej. Santiago)..."
+                className="w-full min-h-11 pl-10 pr-4 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600"
+              />
+            </div>
           </div>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((proj) => {
-            const localizedDesc =
-              currentLang === 'en'
-                ? proj.description_en
-                : currentLang === 'fr'
-                ? proj.description_fr
-                : proj.description_es;
-
-            return (
-              <div
+        {/* Equal-sized cards */}
+        {filteredProjects.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-10 text-center text-slate-600">
+            No encontramos condominios en la zona «{zoneQuery}».
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {filteredProjects.map((proj) => (
+              <button
                 key={proj.id}
-                id={`project-card-${proj.id}`}
-                className="group rounded-2xl bg-white border border-slate-200 overflow-hidden hover:border-red-300 hover:shadow-md transition-all duration-300 flex flex-col justify-between shadow-xs"
+                type="button"
+                onClick={() => setActiveModalProject(proj)}
+                aria-haspopup="dialog"
+                className="group relative isolate flex flex-col justify-end overflow-hidden rounded-2xl bg-slate-950 text-left text-white cursor-pointer aspect-[16/10] w-full"
               >
-                {/* Image Container with Hover Zoom */}
-                <div 
-                  className="relative aspect-[16/10] overflow-hidden cursor-pointer"
-                  onClick={() => setActiveModalProject(proj)}
-                >
-                  <img
-                    src={proj.main_image_url}
-                    alt={proj.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = '/images/gadmicon_hero_building.png';
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent" />
-
-                  {/* Top Badges */}
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                    <span className="px-2.5 py-1 rounded-md bg-white/90 backdrop-blur-md text-[11px] font-bold text-slate-900 uppercase tracking-wider shadow-xs">
-                      {proj.category}
-                    </span>
-
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md text-[11px] text-white font-medium border border-white/10">
-                      <Images className="w-3 h-3 text-red-400" />
-                      <span>{proj.gallery_urls?.length || 1} fotos</span>
-                    </span>
-                  </div>
-
-                  {/* Location Pin overlay */}
-                  <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-xs text-white font-medium drop-shadow-md">
-                    <MapPin className="w-3.5 h-3.5 text-red-300 shrink-0" />
-                    <span className="truncate max-w-[240px]">{proj.location}</span>
-                  </div>
+                <img
+                  src={proj.main_image_url}
+                  alt={proj.title}
+                  loading="lazy"
+                  className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
+                <div className="p-6 space-y-1.5">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200">
+                    <MapPin className="w-3.5 h-3.5 text-red-400 shrink-0" />
+                    <span>{proj.location}</span>
+                  </p>
+                  <h3 className="text-2xl font-semibold tracking-tight">{proj.title}</h3>
+                  <p className="text-sm text-slate-200 line-clamp-2 max-w-xl">
+                    {currentLang === 'en'
+                      ? proj.description_en
+                      : currentLang === 'fr'
+                      ? proj.description_fr
+                      : proj.description_es}
+                  </p>
                 </div>
-
-                {/* Card Content */}
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <h3 
-                        onClick={() => setActiveModalProject(proj)}
-                        className="text-lg font-bold text-slate-900 tracking-tight cursor-pointer hover:text-red-600 transition-colors"
-                      >
-                        {proj.title}
-                      </h3>
-                      {proj.units_count && (
-                        <span className="text-[11px] font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded-full border border-red-200 whitespace-nowrap">
-                          {proj.units_count} {proj.units_count === 1 ? t.projects.unitSingular : t.projects.unitPlural}
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
-                      {localizedDesc}
-                    </p>
-                  </div>
-
-                  {/* Card Actions */}
-                  <div className="pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      id={`view-gallery-btn-${proj.id}`}
-                      onClick={() => setActiveModalProject(proj)}
-                      className="text-xs font-semibold text-red-600 hover:text-red-700 transition-colors cursor-pointer py-1"
-                    >
-                      {t.projects.viewGallery}
-                    </button>
-
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Lightbox Gallery Modal */}
       {activeModalProject && (
         <ProjectDetailModal
           project={activeModalProject}

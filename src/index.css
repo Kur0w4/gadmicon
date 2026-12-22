@@ -2,6 +2,23 @@
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-slate-50: #f8f2f1;
+  --color-slate-100: #f1e7e6;
+  --color-slate-200: #e6d8d7;
+  --color-slate-300: #d3c0bf;
+  --color-slate-400: #a89193;
+  --color-slate-500: #7d676a;
+  --color-slate-600: #5e4a4e;
+  --color-slate-700: #463438;
+  --color-slate-800: #332327;
+  --color-slate-900: #24161a;
+  --color-slate-950: #3a0b12;
+  --color-red-600: #b3121f;
+  --color-red-700: #8c0c17;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
 }
 
 @layer base {
@@ -26,3 +43,31 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+button.bg-red-600, a.bg-red-600, #hero button { border-radius: 99px; }
+:is(#nosotros, #servicios, #reservas, #equipo, #proyectos, #contacto) h2 {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+html:has(dialog[open]) { overflow: hidden; }
+.modal {
+  width: 100%; max-width: 42rem; max-height: 92dvh; margin: auto auto 0; padding: 0; overflow: hidden;
+  border: 0; border-radius: 2rem 2rem 0 0; background: #fff; color: var(--color-slate-900);
+}
+.modal[open] { display: flex; animation: modal-in 220ms ease-out; }
+.modal::backdrop { background: rgb(36 10 14 / 0.75); }
+.modal-grid { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.modal-grid > :last-child { flex: 1; }
+.modal-figure { position: relative; flex: none; height: 28dvh; }
+.modal-figure img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 48rem) {
+  .modal { margin: auto; max-height: min(46rem, 90dvh); border-radius: 2rem; }
+  .modal-media { max-width: min(68rem, 94vw); height: min(42rem, 90dvh); }
+  .modal-media .modal-grid { display: grid; grid-template: minmax(0, 1fr) / 5fr 6fr; }
+  .modal-media .modal-figure { height: 100%; min-height: 0; }
+}
+@keyframes modal-in { from { transform: translateY(1.5rem); opacity: 0; } }

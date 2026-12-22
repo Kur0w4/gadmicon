@@ -1,5 +1,6 @@
+import { Cookie, Check } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
-import { X, ShieldCheck, Scale, Cookie, Lock, FileText, Check } from 'lucide-react';
+import { Modal } from './Modal';
 
 export type LegalModalType = 'privacy' | 'terms' | 'cookies' | 'legal' | null;
 
@@ -11,43 +12,11 @@ interface LegalModalProps {
 export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
   if (!type) return null;
 
+  const titles = { privacy: 'Política de privacidad', terms: 'Términos y condiciones', cookies: 'Política de cookies', legal: 'Aviso legal y Ley 5038' };
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm overflow-y-auto">
-      <div 
-        className="relative w-full max-w-4xl bg-white border border-slate-200 rounded-2xl shadow-2xl my-8 max-h-[85vh] flex flex-col text-slate-800"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-slate-200 bg-slate-50 rounded-t-2xl">
-          <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-red-100 rounded-xl text-red-600">
-              {type === 'privacy' && <Lock className="w-6 h-6" />}
-              {type === 'terms' && <FileText className="w-6 h-6" />}
-              {type === 'cookies' && <Cookie className="w-6 h-6" />}
-              {type === 'legal' && <Scale className="w-6 h-6" />}
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-slate-900">
-                {type === 'privacy' && 'Política de Privacidad y Protección de Datos'}
-                {type === 'terms' && 'Términos y Condiciones de Uso'}
-                {type === 'cookies' && 'Política de Cookies'}
-                {type === 'legal' && 'Aviso Legal y Cumplimiento Normativo (Ley 5038)'}
-              </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                GADMICON S.R.L. • República Dominicana • Última actualización: Octubre 2026
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Content body */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm text-slate-600 leading-relaxed">
+    <Modal title={titles[type]} onClose={onClose} closeLabel="Cerrar"
+      actions={<button type="button" onClick={onClose} className="min-h-12 px-7 rounded-full bg-red-600 hover:bg-red-700 text-white font-semibold cursor-pointer">Entendido y aceptar</button>}>
+      <p>GADMICON S.R.L., República Dominicana. Última actualización: octubre de 2026.</p>
           {type === 'privacy' && (
             <>
               <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-red-900 text-xs leading-normal">
@@ -176,19 +145,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
               </section>
             </>
           )}
-        </div>
-
-        {/* Footer */}
-        <div className="p-4 sm:p-6 border-t border-slate-200 bg-slate-50 rounded-b-2xl flex justify-end">
-          <button
-            onClick={onClose}
-            className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm transition-colors cursor-pointer"
-          >
-            Entendido y Aceptar
-          </button>
-        </div>
-      </div>
-    </div>
+    </Modal>
   );
 };
 
@@ -210,7 +167,7 @@ export const CookieBanner: React.FC<{ onOpenPolicy: () => void }> = ({ onOpenPol
   if (!show) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:left-6 md:right-auto md:max-w-md z-40 bg-slate-900/95 backdrop-blur-md text-white p-5 rounded-2xl shadow-2xl border border-slate-800 flex flex-col gap-3 transition-all">
+    <div className="fixed inset-x-0 bottom-0 z-40 bg-white text-slate-900 p-5 rounded-t-3xl border-t-4 border-red-600 md:items-center flex flex-col gap-3 transition-all">
       <div className="flex items-start gap-3">
         <Cookie className="w-6 h-6 text-red-400 shrink-0 mt-0.5" />
         <div className="text-xs leading-relaxed text-slate-300">

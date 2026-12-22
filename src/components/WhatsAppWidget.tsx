@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Send } from 'lucide-react';
 
-const WHATSAPP_NUMBER = '18494680001';
+const WHATSAPP_NUMBER = '18097990916';
 
 export const WhatsAppWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -34,12 +34,12 @@ export const WhatsAppWidget: React.FC = () => {
         <div
           role="dialog"
           aria-label="Chat de WhatsApp con Gadmicon"
-          className="w-[calc(100vw-2rem)] max-w-[330px] rounded-xl overflow-hidden shadow-2xl border border-slate-200 bg-[#efeae2]"
+          className="w-[calc(100vw-2rem)] max-w-[330px] rounded-xl overflow-hidden border border-slate-200 bg-[#efeae2]"
         >
           {/* Header */}
           <div className="bg-[#00b341] text-white px-4 py-3 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-full bg-white p-1.5 shrink-0 flex items-center justify-center shadow-xs">
+              <div className="w-10 h-10 rounded-full bg-white p-1.5 shrink-0 flex items-center justify-center">
                 <img
                   src="/gadmicon.png"
                   alt="Gadmicon"
@@ -67,12 +67,12 @@ export const WhatsAppWidget: React.FC = () => {
           {/* Chat body */}
           <div className="p-4 space-y-3 min-h-[140px]">
             <div className="flex justify-center">
-              <span className="px-3 py-1 rounded-md bg-[#d9fdd3] text-slate-700 text-xs font-medium shadow-2xs">
+              <span className="px-3 py-1 rounded-md bg-[#d9fdd3] text-slate-700 text-xs font-medium">
                 Hoy
               </span>
             </div>
 
-            <div className="relative bg-white rounded-lg rounded-tl-none p-3 shadow-xs max-w-[90%] text-slate-800 text-sm leading-relaxed">
+            <div className="relative bg-white rounded-lg rounded-tl-none p-3 max-w-[90%] text-slate-800 text-sm leading-relaxed">
               <p>Hola, buen día. ¿Cómo puedo ayudarle el día de hoy?</p>
               <span className="block text-right text-[11px] text-slate-400 mt-1">
                 {timeLabel}
@@ -114,7 +114,7 @@ export const WhatsAppWidget: React.FC = () => {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label={isOpen ? 'Cerrar WhatsApp' : 'Contactar por WhatsApp'}
         aria-expanded={isOpen}
-        className="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-lg hover:shadow-xl flex items-center justify-center transition-transform duration-200 hover:scale-105 cursor-pointer"
+        className="w-12 h-12 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center transition-transform duration-200 hover:scale-105 cursor-pointer"
       >
         <svg
           viewBox="0 0 32 32"
